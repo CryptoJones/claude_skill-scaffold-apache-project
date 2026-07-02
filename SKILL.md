@@ -17,15 +17,16 @@ A fresh repo with all of Aaron's standing conventions baked in: Apache 2.0 LICEN
 
 ## Files to create (canonical Aaron-K-Clark project shape)
 
-### `LICENSE` — full Apache 2.0 text
+### `LICENSE` — full Apache 2.0 text (VERBATIM — download it, never copy or paraphrase)
 
-Copy from any of Aaron's existing projects (Hydra / RunPodBoss / Dave all have the same shape). Bottom of the file:
+GitHub's licensee similarity-matches the text; a paraphrase (or a copy of one) makes the repo show "Other"/NOASSERTION. Fetch the canonical text:
 
+```bash
+curl -sf https://www.apache.org/licenses/LICENSE-2.0.txt -o LICENSE
+sed -i 's/^   Copyright \[yyyy\] \[name of copyright owner\]$/   Copyright 2026 Aaron K. Clark/' LICENSE
 ```
-   Copyright 2026 Aaron K. Clark
 
-   Licensed under the Apache License, Version 2.0 (the "License"); ...
-```
+The appendix copyright line is the ONLY permitted edit. After the first push, verify detection: `gh api repos/CryptoJones/<name> --jq .license.spdx_id` must print `Apache-2.0`. (Global rule in OMI: [[Licensing Rule - LICENSE files must be verbatim canonical texts]]; learned from Photoslop v0.63.1, where a paraphrased LICENSE showed as NOASSERTION.)
 
 ### `.gitignore`
 
